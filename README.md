@@ -57,3 +57,16 @@ node bundle.js
 - 银河背景：NASA SVS / Ernie Wright, [Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851/)
 - three.js：MIT License，见 `vendor/THREE-LICENSE.txt`
 - 原著依据：刘慈欣《死神永生》第四部第三节「掩体纪元 11 年，星环城」
+
+## 水滴 · 三体 Ⅱ 黑暗森林
+
+用浏览器打开 [水滴页面](https://iwestlin.github.io/Solar-orbiting_Accelerator/droplet/index.html)   
+运行 `node bundle.js droplet` 可重新打包成单文件`水滴.html`。原有环日加速器的入口和打包命令保持不变。
+
+![](./droplet.png)
+
+水滴全长按《黑暗森林》中的 3.5 米建模，截面比例为艺术设定。顶点法线由旋转曲面的轮廓导数计算。镜面着色器按反射方向采样与背景相同的环境，无底色、漫反射、金属高光或菲涅耳混色。
+
+- 拖动旋转，滚轮或双指缩放，双击或按 `R` 复位
+- 按 `1`、`2`、`3` 切换行星轨道、银河深空和“螳螂”号，按 `H` 隐藏界面，按 `F` 全屏
+- 点击「导出图像」保存不含界面的 PNG，最长边可达 3840 像素
