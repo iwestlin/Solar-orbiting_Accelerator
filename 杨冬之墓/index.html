@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>褐蚁与孤峰 · 《三体Ⅱ》序章交互场景</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="三体序章场景：一只褐蚁在黑色墓碑的阴刻字槽间向上攀爬"></canvas>
+
+      <div id="ui">
+        <header class="topbar">
+          <div class="brand">
+            <div class="kicker">《三体Ⅱ·黑暗森林》序章 · 交互场景</div>
+            <h1>褐蚁与孤峰</h1>
+          </div>
+          <div class="tools">
+            <button class="pill" id="btn-mode" type="button">自由视角</button>
+            <button class="pill" id="btn-quality" type="button">画质 · 精细</button>
+            <button class="pill round" id="btn-ui" type="button" title="隐藏界面 (H)" aria-label="隐藏界面">◐</button>
+          </div>
+        </header>
+
+        <div class="keys" aria-hidden="true">空格 播放 / 暂停 · ← → 切换章节 · G 自由视角 · H 隐藏界面</div>
+
+        <nav class="rail" id="rail" aria-label="章节"></nav>
+
+        <section class="bottom">
+          <div class="caption" id="caption">
+            <div class="caption-head">
+              <span class="caption-index" id="caption-index">01</span>
+              <span class="caption-title" id="caption-title">孤峰脚下</span>
+            </div>
+            <p class="caption-text" id="caption-text"></p>
+          </div>
+
+          <div class="transport">
+            <button class="play" id="btn-play" type="button" aria-label="播放或暂停"><span id="play-icon">▶</span></button>
+            <div class="track-wrap">
+              <div
+                class="track"
+                id="track"
+                role="slider"
+                tabindex="0"
+                aria-label="序章进度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="track-fill" id="track-fill"></div>
+                <div class="track-marks" id="track-marks"></div>
+                <div class="track-head" id="track-head"></div>
+              </div>
+              <div class="track-meta">
+                <span id="time-now">00:00</span>
+                <span class="track-hint" id="hint">导览运镜中 · 点击章节或拖动时间轴</span>
+                <span id="time-total">00:00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="loader">
+        <div class="loader-inner">
+          <div class="loader-kicker">三体Ⅱ · 黑暗森林 · 序章</div>
+          <div class="loader-title">褐蚁与孤峰</div>
+          <div class="loader-rule"></div>
+          <div class="loader-step" id="loader-step">正在研墨…</div>
+        </div>
+      </div>
+
+      <div id="fatal" hidden>
+        <div class="fatal-inner">
+          <h2>无法启动三维场景</h2>
+          <p id="fatal-msg"></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
