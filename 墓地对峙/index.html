@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墓地对峙 · 球面反射</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eee9df;background:#10151c;font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+main{width:min(1520px,95%);margin:0 auto 60px}header,.bar,.controls,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar{justify-content:space-between;margin:22px 0 16px}h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;margin:0;letter-spacing:.09em}
+h1{font-size:26px}h2{font-size:21px}p{color:#b6c1d0;margin:6px 0 14px}a{color:#edd0a1;text-decoration:none}
+button{font:inherit;color:inherit;border:1px solid #4b555f;border-radius:5px;padding:7px 13px;background:#1a222c;cursor:pointer}
+button:hover,a:hover{color:white;border-color:#eed9bd}button[aria-pressed=true]{background:#e6d1ae;color:#171917;border-color:#e6d1ae}
+#frame{position:relative;background:#17212c;aspect-ratio:16/9}img{display:block;width:100%;height:auto}
+#pins{position:absolute;inset:0;pointer-events:none}#pins[hidden]{display:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:4.7%;aspect-ratio:1;border:1px solid #ffdfa6;border-radius:50%;box-shadow:0 0 0 1px #0005}
+.pin span{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);font:12px/1.6 monospace;color:#ffdfa6;background:#121b27d4;padding:0 6px}
+section{border-top:1px solid #36404b;padding-top:24px;margin-top:27px}
+svg{max-width:780px;display:block;margin:auto;width:100%;background:#131c27;border-radius:10px}svg text{font:13px system-ui,sans-serif;fill:#fcf2df}
+small{font-size:13px;color:#a3b2c2}button:focus-visible,a:focus-visible{outline:2px solid white}
+@media(max-width:670px){main{width:96%}button{font-size:13px;padding:6px 8px}.controls{gap:5px}header{margin-top:14px}}
+</style>
+<main>
+<header><h1>墓地对峙</h1><div class="controls" id="cameras"><button>向左 0.7 米</button><button aria-pressed="true">主机位</button><button>向右 0.7 米</button></div></header>
+<div id="frame"><img id="scene" src="output/main.png" width="3840" height="2160" alt="墓地对峙三维渲染"><div id="pins" hidden></div></div>
+<div class="bar"><div class="controls"><button id="show" aria-pressed="false">标出倒影</button><small>按 ← → 切换机位</small></div><div class="links"><a href="output/oil.png" target="_blank">油画笔触版 ↗</a>　<a id="original" href="output/main.png" target="_blank">打开原图 ↗</a></div></div>
+<section><h2>反射光路 · 俯视图</h2><p>随上方机位切换。金线从罗辑胸前出发，经球面反射后到达相机。俯视图省略高度，圆内的点位于球面上。</p>
+<svg id="diagram" viewBox="0 0 760 465" role="img" aria-label="三个球面的反射点与人物、相机的俯视关系"></svg>
+</section>
+</main>
+<script>
+const shots=[{"paths":[{"uv":[0.16590341352377763,0.3323346671110907],"p":[-5.955932472831835,-4.102674377968961],"c":[-8.64,-6.72],"r":4.08},{"uv":[0.48972405602979757,0.3354646100925188],"p":[-0.09014317184115704,-3.6937212848424323],"c":[0,-7.18],"r":4.08},{"uv":[0.8600167310596765,0.2934711857952472],"p":[5.9268633966030615,-4.108858415475387],"c":[8.64,-6.72],"r":4.08}],"eye":[0.5900000000000001,3.68],"man":[-0.72,0.02],"name":"west"},{"paths":[{"uv":[0.1803443337048537,0.3481849629195497],"p":[-5.9038114027219875,-4.14540029086271],"c":[-8.64,-6.72],"r":4.08},{"uv":[0.4841937346120156,0.3375663790485182],"p":[0.016659906635271726,-3.693500797061012],"c":[0,-7.18],"r":4.08},{"uv":[0.8679665589106503,0.2762155945061796],"p":[5.992340136267892,-4.056799392267055],"c":[8.64,-6.72],"r":4.08}],"eye":[1.29,3.68],"man":[-0.72,0.02],"name":"main"},{"paths":[{"uv":[0.1958335039820448,0.3628007614283093],"p":[-5.856009951343697,-4.185982591682354],"c":[-8.64,-6.72],"r":4.08},{"uv":[0.4789703705619846,0.3407511044597843],"p":[0.12156088683896611,-3.696077274662732],"c":[0,-7.18],"r":4.08},{"uv":[0.872319578259708,0.25986409996430465],"p":[6.063495865550145,-4.002813339553494],"c":[8.64,-6.72],"r":4.08}],"eye":[1.99,3.68],"man":[-0.72,0.02],"name":"east"}],el=k=>document.getElementById(k),btns=Array.from(document.querySelectorAll('#cameras button'));
+let current=1;
+function set(i){
+ current=i;const s=shots[i];btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ el('original').href=el('scene').src='output/'+s.name+'.png';
+ el('pins').innerHTML=s.paths.map(({uv},k)=>'<div class="pin" style="left:'+uv[0]*100+'%;top:'+uv[1]*100+'%"><span>0'+(k+1)+'</span></div>').join('');
+ const x=p=>380+27.5*p[0],y=p=>324+27.5*p[1],xy=p=>x(p)+','+y(p),dot=(p,r,c)=>'<circle cx="'+x(p)+'" cy="'+y(p)+'" r="'+r+'" fill="'+c+'"/>',label=(p,txt,dy)=>'<text x="'+x(p)+'" y="'+(y(p)+dy)+'" text-anchor="middle">'+txt+'</text>';
+ el('diagram').innerHTML=s.paths.map(({c,r},k)=>dot(c,r*27.5,'#27384b')+label(c,'0'+(k+1),-20)).join('')+
+ s.paths.map(({p})=>'<polyline fill="none" stroke="#dfb578" stroke-width="1.55" points="'+[s.man,p,s.eye].map(xy).join(' ')+'"/>'+dot(p,4,'#ffe2a5')).join('')+
+ dot(s.man,5,'#f7e1bf')+label(s.man,'罗辑',23)+dot(s.eye,5,'#aad1ef')+label(s.eye,'相机',23);
+}
+btns.forEach((b,j)=>b.onclick=()=>set(j));
+el('show').onclick=()=>{const pins=el('pins');pins.hidden=!pins.hidden;el('show').setAttribute('aria-pressed',!pins.hidden);el('show').textContent=pins.hidden?'标出倒影':'隐藏标记'};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(Math.max(0,current-1));if(e.key==='ArrowRight')set(Math.min(2,current+1))});
+set(1);
+</script></html>

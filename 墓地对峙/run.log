@@ -1,0 +1,33 @@
+shift 0 actor [ [ 0.3206, 0.5369 ], [ 0.3084, 0.7055 ], [ 0.2994, 0.9165 ] ]
+sphere [ 0.1696, 0.3188 ] rays [ [ 0.1824, 0.3373 ], [ 0.1803, 0.3485 ], [ 0.1788, 0.3608 ] ] max error 4.577566798522237e-16
+sphere [ 0.5083, 0.2876 ] rays [ [ 0.4823, 0.3222 ], [ 0.4842, 0.338 ], [ 0.4862, 0.3544 ] ] max error 6.667118051786499e-16
+sphere [ 0.9191, 0.2374 ] rays [ [ 0.8643, 0.2648 ], [ 0.868, 0.2765 ], [ 0.8713, 0.2898 ] ] max error 6.080941944488118e-16
+shift -0.7 actor [ [ 0.3683, 0.5326 ], [ 0.3592, 0.708 ], [ 0.3522, 0.9287 ] ]
+sphere [ 0.1496, 0.3011 ] rays [ [ 0.1684, 0.3209 ], [ 0.1659, 0.3326 ], [ 0.164, 0.3456 ] ] max error 4.996003610813204e-16
+sphere [ 0.5069, 0.2869 ] rays [ [ 0.4883, 0.3199 ], [ 0.4898, 0.3359 ], [ 0.4911, 0.3525 ] ] max error 4.002966042486721e-16
+sphere [ 0.9016, 0.2594 ] rays [ [ 0.8568, 0.2824 ], [ 0.8601, 0.2938 ], [ 0.8629, 0.3066 ] ] max error 5.926969055564841e-16
+shift 0.7 actor [ [ 0.2819, 0.5424 ], [ 0.2677, 0.7018 ], [ 0.2576, 0.9001 ] ]
+sphere [ 0.1898, 0.3347 ] rays [ [ 0.1976, 0.3523 ], [ 0.1958, 0.3631 ], [ 0.1946, 0.3749 ] ] max error 4.335559509131367e-16
+sphere [ 0.5096, 0.2889 ] rays [ [ 0.4766, 0.3257 ], [ 0.479, 0.3412 ], [ 0.4815, 0.3572 ] ] max error 6.13768602261588e-16
+sphere [ 0.9339, 0.2153 ] rays [ [ 0.8683, 0.2482 ], [ 0.8724, 0.2602 ], [ 0.8761, 0.2738 ] ] max error 7.108895957933346e-16
+camera-0.7.txt
+Sphere 1 actor hits 508 bounds 0.162703,0.318585 to 0.169903,0.348285; height 2.97%
+Sphere 2 actor hits 1119 bounds 0.484524,0.316215 to 0.494524,0.356915; height 4.07%
+Sphere 3 actor hits 584 bounds 0.855617,0.280271 to 0.865217,0.308871; height 2.86%
+camera0.7.txt
+Sphere 1 actor hits 408 bounds 0.193434,0.350151 to 0.199434,0.377101; height 2.695%
+Sphere 2 actor hits 1057 bounds 0.47377,0.322051 to 0.48377,0.362201; height 4.015%
+Sphere 3 actor hits 694 bounds 0.86712,0.245564 to 0.87832,0.276364; height 3.08%
+camera0.txt
+Sphere 1 actor hits 462 bounds 0.177544,0.334985 to 0.183944,0.363585; height 2.86%
+Sphere 2 actor hits 1088 bounds 0.478994,0.318316 to 0.488994,0.359016; height 4.07%
+Sphere 3 actor hits 646 bounds 0.863167,0.262466 to 0.873567,0.292166; height 2.97%
+output/main.png
+Sphere 2 actor hits 1088 bounds 0.478994,0.318316 to 0.488994,0.359016; height 4.07%
+output/center.png
+Sphere 1 actor hits 462 bounds 0.177544,0.334985 to 0.183944,0.363585; height 2.86%
+output/left.png
+Sphere 3 actor hits 646 bounds 0.863167,0.262466 to 0.873567,0.292166; height 2.97%
+output/right.png
+output/west.png
+output/east.png
